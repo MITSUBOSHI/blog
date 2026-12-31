@@ -2,7 +2,7 @@ theme = "github-style"
 baseURL = "https://mitsuboshi.github.io/blog/"
 title = "mitsubosh's blog"
 copyright = "© 2020 MITSUBOSHI Yuya"
-languageCode = "ja"
+locale = "ja"
 enableRobotsTXT = true
 
 [markup]
