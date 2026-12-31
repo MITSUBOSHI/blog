@@ -1,6 +1,7 @@
 ---
 title: "RubyのWebAssemblyを試してみた"
 date: 2023-01-10T22:30:17+09:00
+lastmod: 2026-12-31T00:00:00+09:00
 categories: ["ja"]
 tags: ["ruby", "wasm", "tech"]
 slug: "etoji"
@@ -84,3 +85,23 @@ macOS上のChrome/Safariでは問題なく動作はしていて、iOS * WebAssem
 ## 追記(2024-01-06)
 
 iOS/Androidで動作しなかった原因はwasmファイルのfetchを無駄に繰り返し行っていた点だった。
+
+## 追記(2026-12-31)
+
+ruby.wasm 2.11.1 (Ruby 4.1) で取り込み方を更新した。
+
+```sh
+$ gem install ruby_wasm
+$ curl -fsSL https://cdn.jsdelivr.net/npm/@ruby/4.1-wasm-wasi@2.11.1/dist/ruby+stdlib.wasm -o ruby.wasm
+$ mkdir etoji && cp -R path/to/etoji/lib path/to/etoji/db etoji/
+$ rbwasm pack ruby.wasm --dir ./etoji::/etoji -o etoji.wasm
+```
+
+当時からの主な変化は以下。
+
+- 梱包は `wasi-vfs pack` ではなく、ruby_wasm gem の `rbwasm pack` を使う。`--mapdir` は `--dir <ホスト側>::<wasm内のパス>` になった
+- GitHub Releases の `*-wasi-full-js` は無くなり、ターゲット名も `wasm32-unknown-wasip1` になった
+- ブラウザ向けには npm パッケージ `@ruby/4.1-wasm-wasi` の `ruby+stdlib.wasm` を使えば、JS連携(`require "js"`)込みのバイナリが手に入る
+
+なお、現在の https://mitsuboshi.github.io/eto/ はetojiで生成した干支の対応表(JSON)を読む形に変えており、WASMは配信していない。
+以前配信していた35MBほどのWASMは公開ディレクトリから削除した。
